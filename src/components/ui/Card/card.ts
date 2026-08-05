@@ -15,7 +15,7 @@ export interface LinksProps {
 export interface CardProps {
   Image: Cardimage
   title: string
-  descriotion: string   
+  descriotion: string
   component: IconProps[]
   button: LinksProps
   secondaryButton: LinksProps
@@ -37,7 +37,7 @@ export const cards: CardProps[] = [
   button: { href: "https://www.unsongmusic.com/" },
   secondaryButton: { href: "https://github.com/UnsongMusic/frontend-website-v2" },
   },
-  
+
   {
   Image: { src: "/images/user-auth.png", alt: "user-auth" },
   title: " Authentication REST API",
@@ -52,5 +52,23 @@ export const cards: CardProps[] = [
   ],
     button: { href: "/" },
   secondaryButton: { href: "https://github.com/johnajay17344/loginPage" },
+  },
+
+
+
+  {
+  Image: { src: "/images/urllink_shortener.png", alt: "url-link-shortener" },
+  title: "URL Link Shortener",
+
+  descriotion: "A simple URL link shortener built with Node.js, Express, and TypeScript. It allows users to create shortened links for long URLs.",
+
+  component: [
+    { icon: { src: "/icons/typescript-original.svg", alt: "typescript" }, test: "typescript" },
+    { icon: { src: "/icons/nodejs-original.svg", alt: "nodejs" }, test: "nodejs" },
+    { icon: { src: "/icons/express-original.svg", alt: "Express" }, test: "Express" },
+    { icon: { src: "/icons/mongodb-original.svg", alt: "mongodb" }, test: "mongodb" },
+  ],
+    button: { href: "/" },
+  secondaryButton: { href: "https://github.com/johnajay17344/url-shortener" },
   },
  ]

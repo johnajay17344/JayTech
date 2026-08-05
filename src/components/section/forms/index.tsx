@@ -12,12 +12,7 @@ export default function Forms() {
                 <p>Some exciting ideas I`m currently working on</p>
                 <div className={styles.cards}>
                     <ProjectCard card={[
-                        {
-                            title: "Url link shortener",
-                            description: "A simple and efficient URL shortening service with analytics.",
-                            stack: ["Node.js", "Express", "MongoDB", "React"],
-                            text: "Coming Soon"
-                        },
+
                         {
                             title: "School management system",
                             description: "A comprehensive solution for managing school operations, including student records, attendance, and scheduling.",
