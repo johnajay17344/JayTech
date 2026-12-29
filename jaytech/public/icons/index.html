@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn with Jay - Munachi JAMB 2027 Tests</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #6a3093 0%, #a044ff 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 640px;
+    width: 100%;
+    padding: 32px 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn { from {opacity:0; transform: translateY(12px);} to {opacity:1; transform: translateY(0);} }
+  h1 {
+    color: #6a3093;
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .subtitle { text-align: center; color: #888; margin-bottom: 20px; font-size: 0.95rem; }
+  .topics-list {
+    background: #f6effc;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .topics-list h3 { color: #6a3093; font-size: 1rem; margin-bottom: 10px; }
+  .topics-list ul { padding-left: 20px; color: #444; font-size: 0.92rem; line-height: 1.6; }
+  .instructions {
+    background: #fff8e6;
+    border-left: 4px solid #f0b429;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: #6b5426;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+  .load-error {
+    background: #fdecea;
+    border-left: 4px solid #e74c3c;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: #8a1f14;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: linear-gradient(135deg, #6a3093, #a044ff);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(106,48,147,0.35);
+  }
+  .btn-primary:disabled {
+    background: #ccc;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .btn-secondary {
+    background: #fff;
+    color: #6a3093;
+    border: 2px solid #6a3093;
+    margin-top: 12px;
+  }
+  .timer {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #6a3093;
+    margin-bottom: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.warning { color: #e74c3c; }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: #eee;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #a044ff, #6a3093);
+    transition: width 0.3s ease;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+  }
+  .q-count { color: #888; font-weight: 600; }
+  .topic-badge {
+    background: #e4d4f7;
+    color: #6a3093;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.78rem;
+  }
+  .q-text {
+    font-size: 1.12rem;
+    color: #222;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 2px solid #e5e5e5;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.98rem;
+  }
+  .option:hover { border-color: #c9a4f0; background: #faf5ff; }
+  .option.selected { border-color: #a044ff; background: #f6effc; }
+  .option.correct { border-color: #2ecc71; background: #eafaf1; }
+  .option.incorrect { border-color: #e74c3c; background: #fdecea; }
+  .option-label {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #555;
+    flex-shrink: 0;
+  }
+  .option.selected .option-label { background: #a044ff; color: #fff; }
+  .option.correct .option-label { background: #2ecc71; color: #fff; }
+  .option.incorrect .option-label { background: #e74c3c; color: #fff; }
+  .solution-box {
+    background: #fffbe6;
+    border-left: 4px solid #f0b429;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 0.92rem;
+    color: #5c4a12;
+    line-height: 1.5;
+  }
+  .solution-box strong { color: #6a3093; }
+  .result-score {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .result-score .pct {
+    font-size: 3.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6a3093, #a044ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .grade-box {
+    background: linear-gradient(135deg, #6a3093, #a044ff);
+    color: #fff;
+    text-align: center;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+  }
+  .stats-table td {
+    padding: 10px 6px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+  }
+  .stats-table td:last-child { text-align: right; font-weight: 700; color: #6a3093; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <h1>Learn with Jay</h1>
+    <p class="subtitle">Munachi's JAMB 2027 Practice Test</p>
+
+    <div class="topics-list">
+      <h3>📚 Topics Covered</h3>
+      <ul id="topics-ul"></ul>
+    </div>
+
+    <div class="instructions">
+      💡 <strong>How it works:</strong> Read each question, pick your answer, then tap "Check Answer".
+      If you get it right, you'll move straight to the next question. If you get it wrong, you'll see the
+      correct answer and a full explanation before continuing. You have <strong>2 hours</strong> to finish;
+      when the time runs out, your score is calculated automatically. At the end, you'll get your score,
+      a grade, and the option to email your results.
+    </div>
+
+    <div class="load-error hidden" id="load-error">
+      ⚠️ No questions were found. Make sure <strong>questions.js</strong> is in the same folder as this
+      file and defines a single <code>const questions = [ ... ];</code> array.
+    </div>
+
+    <button class="btn btn-primary" id="start-btn" onclick="startQuiz()">Start Quiz Now</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="hidden">
+    <div class="timer" id="timer">⏱ 2:00:00</div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+    <div class="q-meta">
+      <span class="q-count" id="q-count">Question 1</span>
+      <span class="topic-badge" id="topic-badge">Topic</span>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div id="options-container"></div>
+    <div id="solution-container"></div>
+    <button class="btn btn-primary" id="action-btn" disabled onclick="handleAction()">Check Answer</button>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="results-screen" class="hidden">
+    <h1 id="result-title">Quiz Complete! 🎉</h1>
+    <div class="result-score">
+      <div class="pct" id="pct-score">0%</div>
+    </div>
+    <div class="grade-box" id="grade-box">Grade: A</div>
+    <table class="stats-table">
+      <tr><td>Total Questions</td><td id="stat-total">0</td></tr>
+      <tr><td>Correct Answers</td><td id="stat-correct">0</td></tr>
+      <tr><td>Incorrect / Unanswered</td><td id="stat-incorrect">0</td></tr>
+    </table>
+    <button class="btn btn-primary" onclick="emailResults()">📧 Email Results</button>
+    <button class="btn btn-secondary" onclick="restartQuiz()">Take Quiz Again</button>
+  </div>
+
+</div>
+
+<!-- Your questions live in their own file: one array named `questions` -->
+<script src="questions.js"></script>
+
+<script>
+const TOPICS = [
+  "ENGLISH",
+  "MATHEMATICS",
+  "PHYSICS",
+  "CHEMISTRY",
+];
+
+const TOTAL_SECONDS = 2 * 60 * 60;   // 2 hours = 120 minutes
+const WARNING_SECONDS = 10 * 60;     // timer turns red in the last 10 minutes
+
+let currentQ = 0;
+let score = 0;
+let selectedOption = null;
+let answered = false;
+let timerId = null;
+let endTime = 0;
+let quizFinished = false;
+
+/* ---------- TIMER ---------- */
+function formatTime(s) {
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+}
+
+function updateTimer() {
+  // Compare against a fixed end time so background-tab throttling can't stretch the 2 hours.
+  const remaining = Math.max(0, Math.round((endTime - Date.now()) / 1000));
+  const el = document.getElementById('timer');
+  el.textContent = `⏱ ${formatTime(remaining)}`;
+  el.classList.toggle('warning', remaining <= WARNING_SECONDS);
+  if (remaining <= 0 && !quizFinished) {
+    showResults(true);   // time ran out: score whatever has been checked so far
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  endTime = Date.now() + TOTAL_SECONDS * 1000;
+  updateTimer();
+  timerId = setInterval(updateTimer, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timerId);
+  timerId = null;
+}
+
+/* ---------- QUIZ FLOW ---------- */
+function startQuiz() {
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  currentQ = 0;
+  score = 0;
+  quizFinished = false;
+  startTimer();
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  selectedOption = null;
+  const q = questions[currentQ];
+  document.getElementById('q-count').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+  document.getElementById('topic-badge').textContent = q.topic;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('progress-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+  document.getElementById('solution-container').innerHTML = '';
+
+  const optsContainer = document.getElementById('options-container');
+  optsContainer.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D', 'E'];   // some questions have 5 options
+  q.options.forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.id = `opt-${idx}`;
+    div.innerHTML = `<div class="option-label">${letters[idx]}</div><div>${opt}</div>`;
+    div.onclick = () => selectOption(idx);
+    optsContainer.appendChild(div);
+  });
+
+  const btn = document.getElementById('action-btn');
+  btn.textContent = 'Check Answer';
+  btn.disabled = true;
+}
+
+function selectOption(idx) {
+  if (answered) return;
+  selectedOption = idx;
+  document.querySelectorAll('.option').forEach((el, i) => {
+    el.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('action-btn').disabled = false;
+}
+
+function handleAction() {
+  if (!answered) {
+    checkAnswer();
+  } else {
+    nextQuestion();
+  }
+}
+
+function checkAnswer() {
+  answered = true;
+  const q = questions[currentQ];
+  const options = document.querySelectorAll('.option');
+  const isCorrect = selectedOption === q.correct;
+
+  if (isCorrect) {
+    score++;
+    options[q.correct].classList.add('correct');
+    options[q.correct].classList.remove('selected');
+  } else {
+    options[selectedOption].classList.add('incorrect');
+    options[selectedOption].classList.remove('selected');
+    options[q.correct].classList.add('correct');
+    document.getElementById('solution-container').innerHTML =
+      `<div class="solution-box"><strong>Explanation:</strong> ${q.solution}</div>`;
+  }
+
+  options.forEach(o => o.style.cursor = 'default');
+  document.getElementById('action-btn').textContent =
+    currentQ === questions.length - 1 ? 'See Results' : 'Next Question';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) {
+    showResults();
+  } else {
+    loadQuestion();
+  }
+}
+
+function showResults(timedOut = false) {
+  if (quizFinished) return;
+  quizFinished = true;
+  stopTimer();
+
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('results-screen').classList.remove('hidden');
+  document.getElementById('result-title').textContent =
+    timedOut ? "Time's Up! ⏰" : "Quiz Complete! 🎉";
+
+  const total = questions.length;
+  const incorrect = total - score;   // includes unanswered questions
+  const pct = Math.round((score / total) * 100);
+
+  let grade;
+  if (pct >= 90) grade = 'A';
+  else if (pct >= 80) grade = 'B';
+  else if (pct >= 70) grade = 'C';
+  else if (pct >= 60) grade = 'D';
+  else if (pct >= 50) grade = 'E';
+  else grade = 'F';
+
+  document.getElementById('pct-score').textContent = `${pct}%`;
+  document.getElementById('grade-box').textContent = `Grade: ${grade}`;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-correct').textContent = score;
+  document.getElementById('stat-incorrect').textContent = incorrect;
+
+  window._lastResult = { pct, grade, total, score, incorrect, timedOut };
+}
+
+function emailResults() {
+  const r = window._lastResult;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+  const subject = encodeURIComponent(`Learn with Jay - Quiz Results (${r.pct}% - ${r.grade})`);
+  const body = encodeURIComponent(
+`Munachi's JAMB Practice Quiz Results
+
+Score: ${r.pct}%
+Grade: ${r.grade}
+Correct: ${r.score}
+Incorrect / Unanswered: ${r.incorrect}
+Total Questions: ${r.total}
+Finished: ${r.timedOut ? 'Time ran out' : 'Completed before time'}
+Date/Time: ${dateStr}
+
+Topics covered:
+${TOPICS.map(t => '- ' + t).join('\n')}
+
+Keep up the great work!`
+  );
+  window.location.href = `mailto:albertanushiem22@gmail.com?subject=${subject}&body=${body}`;
+}
+
+function restartQuiz() {
+  stopTimer();
+  document.getElementById('results-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+}
+
+/* ---------- ON LOAD ---------- */
+document.getElementById('topics-ul').innerHTML = TOPICS.map(t => `<li>${t}</li>`).join('');
+
+if (typeof questions === 'undefined' || !Array.isArray(questions) || questions.length === 0) {
+  document.getElementById('load-error').classList.remove('hidden');
+  document.getElementById('start-btn').disabled = true;
+}
+</script>
+
+</body>
+</html>

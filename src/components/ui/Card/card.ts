@@ -71,4 +71,43 @@ export const cards: CardProps[] = [
     button: { href: "/" },
   secondaryButton: { href: "https://github.com/johnajay17344/url-shortener" },
   },
+
+  {
+    Image: { src: "/images/school-results.jpeg", alt: "School_results_app" },
+    title: "School Results",
+
+    descriotion: "School Results is a web app that helps schools record exam scores and produce report cards. Teachers enter CA1, CA2 and exam marks only for the classes and subjects they teach, and the system works out totals, grades and class positions. Admins manage classes, subjects, students, staff and teacher assignments, and report cards print straight from the browser.",
+
+    component: [
+      { icon: { src: "/icons/typescript-original.svg", alt: "typescript" }, test: "typescript" },
+      { icon: { src: "/icons/nextjs-original.svg", alt: "nextjs" }, test: "nextjs" },
+      { icon: { src: "/icons/css3-original.svg", alt: "css3" }, test: "css3" },
+      { icon: { src: "/icons/react-original.svg", alt: "react" }, test: "react" },
+      { icon: { src: "/icons/nodejs-original.svg", alt: "nodejs" }, test: "nodejs" },
+      { icon: { src: "/icons/express-original.svg", alt: "express" }, test: "express" },
+      { icon: { src: "/icons/sqlite-original.jfif", alt: "sqlite" }, test: "sqlite" },
+    ],
+    // TODO: replace with the live link once it is deployed
+    button: { href: "https://YOUR-LIVE-LINK-HERE" },
+    // TODO: replace with your repository link
+    secondaryButton: { href: "https://github.com/johnajay17344/school-results-web" },
+  },
+  {
+    Image: { src: "/images/reverse-proxy.jpeg", alt: "Reverse_proxy_architecture" },
+    title: "Reverse Proxy Gateway",
+
+    descriotion: "A TypeScript reverse proxy built with Express and http-proxy-middleware to route incoming traffic across multiple backend services (backend_a and backend_b). Each service runs on Node.js and Express with JWT authentication and MySQL persistence, while tsx enables fast TypeScript development.",
+
+    component: [
+      { icon: { src: "/icons/typescript-original.svg", alt: "typescript" }, test: "typescript" },
+      { icon: { src: "/icons/nodejs-original.svg", alt: "nodejs" }, test: "nodejs" },
+      { icon: { src: "/icons/express-original.svg", alt: "express" }, test: "express" },
+      { icon: { src: "/icons/mysql-original.svg", alt: "mysql" }, test: "mysql" },
+      { icon: { src: "/icons/jwt.svg", alt: "jwt" }, test: "jwt" },
+    ],
+    // TODO: replace with the live link once it is deployed (or remove if internal/self-hosted)
+    button: { href: "https://YOUR-LIVE-LINK-HERE" },
+    // TODO: replace with your repository link
+    secondaryButton: { href: "https://github.com/johnajay17344/reverse-proxy" },
+  },
  ]

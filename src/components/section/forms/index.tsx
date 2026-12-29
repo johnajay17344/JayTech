@@ -12,13 +12,6 @@ export default function Forms() {
                 <p>Some exciting ideas I`m currently working on</p>
                 <div className={styles.cards}>
                     <ProjectCard card={[
-
-                        {
-                            title: "School management system",
-                            description: "A comprehensive solution for managing school operations, including student records, attendance, and scheduling.",
-                            stack: ["Python", "Django", "PostgreSQL", "React"],
-                            text: "Coming Soon"
-                        },
                         {
                             title: "E-commerce platform",
                             description: "A full-featured e-commerce platform with product management, shopping cart, and payment integration.",
